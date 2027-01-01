@@ -568,6 +568,7 @@ body {
     position: relative;
     display: flex;
     align-items: center;
+    flex-shrink: 0;
     z-index: 60;
 }
 
@@ -623,18 +624,27 @@ body {
 
 /* Dropdown panel */
 
-.weather-popover {
-    display: none;
+.weather-widget {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    z-index: 60;
+}
 
+/* Dropdown panel */
+#weather-popover {
+    display: none;
     position: absolute;
     top: calc(100% + 14px);
     right: 0;
 
+    box-sizing: border-box;
     width: 300px;
+    max-width: calc(100vw - 24px);
+
     padding: 18px;
-
     background: #12141c;
-
     border: 1px solid rgba(0, 229, 255, 0.35);
 
     box-shadow:
@@ -642,9 +652,10 @@ body {
         0 0 18px rgba(0, 229, 255, 0.06);
 
     color: #ffffff;
+    z-index: 1000;
 }
 
-.weather-popover.is-open {
+#weather-popover.is-open {
     display: block;
     animation: weather-appear 0.2s ease;
 }
